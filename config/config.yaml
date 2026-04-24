@@ -1,0 +1,44 @@
+pipeline:
+  name: "youtube_election_analysis"
+  version: "1.0.0"
+
+youtube_api:
+  parties:
+    DMK:
+      - "DMK election"
+      - "Stalin election"
+      - "Udhayanidhi Stalin"
+    AIADMK:
+      - "AIADMK election"
+      - "Edappadi Palaniswami"
+      - "EPS election"
+    BJP:
+      - "BJP Tamil Nadu"
+      - "Annamalai"
+      - "Narendra Modi Tamil Nadu"
+    NTK:
+      - "NTK Seeman"
+      - "Naam Tamilar Katchi election"
+    TVK:
+      - "TVK Vijay election"
+      - "Tamilaga Vettri Kazhagam"
+    Congress:
+      - "Congress Tamil Nadu election"
+      - "Rahul Gandhi Tamil Nadu"
+  target_videos_per_party: 100
+  region_code: "IN"
+  language: "ta"  # Tamil
+  max_results_per_page: 50
+  order: "date"
+
+extraction:
+  output_dir: "data/bronze"
+  batch_size: 1000 # Save to disk after these many records
+  max_pages_per_keyword: 10 # Increase to ensure target is met
+
+processing:
+  silver_dir: "data/silver"
+  gold_dir: "data/gold"
+
+llm:
+  model: "gemini-2.5-flash"

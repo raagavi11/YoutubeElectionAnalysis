@@ -1,0 +1,8 @@
+google-api-python-client
+python-dotenv
+pyyaml
+pandas
+pyarrow
+streamlit
+plotly
+google-genai
